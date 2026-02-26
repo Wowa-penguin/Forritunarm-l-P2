@@ -1,32 +1,3 @@
-(define (append2 lis1 lis2)
-  (cond
-    ((null? lis1) lis2)
-    (else
-     (cons(car lis1)(append2 (cdr lis1) lis2)))))
-
-(define (strip elem lis)
-  (if(= elem (car lis))
-     (strip elem (cdr lis))lis)
-  )
-
-(define (flatten f)
-  (lambda (x)
-    (f (car x) (car (cdr x))))
-  )
-
-(define (sorted? lis)
-  (cond
-    ((null? (cdr lis)) #t)
-    ((> (car lis) (car (cdr lis))) #f)
-    (else (sorted? (cdr lis)))
-    )
-  )
-
-(define (apply_functions lis x y)
-  (if (null? lis) '()
-  (cons ((car lis) x y) (apply_functions (cdr lis) x y)))
-  )
-
 ;P2 scheme
 ;car, cdr, cons, eq?, null?, list, if, cond, not and let
 
