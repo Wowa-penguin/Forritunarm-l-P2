@@ -105,4 +105,28 @@
 
 ;Stack 10 pts
 
-; Here is all that i have done with P2:Scheme, have fun with stack
+(define (make-stack stack)
+  (lambda (command . args)
+    (cond
+      ((eq? command 'empty)
+       (null? stack))
+
+      ((eq? command 'top)
+       (if (null? stack)
+           'error
+           (car stack)))
+
+      ((eq? command 'push)
+       (begin
+         (set! stack (cons (car args) stack))
+         stack))
+
+      ((eq? command 'pop)
+       (if (null? stack)
+           'error
+           (let ((top (car stack)))
+             (set! stack (cdr stack))
+             top)))
+
+      (else 'error))))
+
