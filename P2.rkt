@@ -117,9 +117,9 @@
            (car stack)))
 
       ((eq? command 'push)
-       (begin
-         (set! stack (cons (car args) stack))
-         stack))
+       (if (null? args)
+           'error
+           (set! stack (cons (car args) stack))))
 
       ((eq? command 'pop)
        (if (null? stack)
